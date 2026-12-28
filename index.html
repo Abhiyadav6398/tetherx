@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b08">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TetherX">
+<meta name="description" content="TetherX independent USDT enquiry desk. Discuss USDT amount, supported networks, and written terms on WhatsApp.">
+<meta property="og:title" content="TetherX | USDT Desk">
+<meta property="og:description" content="Sell USDT enquiries with BEP-20 (fast & low-fee), TRC-20, and ERC-20 support. Confirm all terms in writing on WhatsApp.">
+<meta property="og:type" content="website">
+<title>TetherX | USDT Desk</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2300e69a'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%2303150d'%3E%E2%82%AE%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22TetherX%20%7C%20USDT%20Desk%22%2C%22short_name%22%3A%22TetherX%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23050b08%22%2C%22theme_color%22%3A%22%2300e69a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Ccircle%2520cx%3D'96'%2520cy%3D'96'%2520r%3D'96'%2520fill%3D'%252300e69a'%2F%3E%3Ctext%2520x%3D'96'%2520y%3D'130'%2520font-family%3D'Arial%2Csans-serif'%2520font-size%3D'112'%2520font-weight%3D'bold'%2520text-anchor%3D'middle'%2520fill%3D'%252303150d'%253E%25E2%2582%25AE%253C%2Ftext%353E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --green:#00e69a;
+ --bg:#050b08;
+ --panel:#0b1711;
+ --muted:#9aafa3;
+ --border:#1f4330;
+}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#00e69a12;
+ filter:blur(100px);
+ top:-200px;right:-100px;
+ z-index:-1;
+}
+header{
+ height:75px;padding:0 7%;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #183326;
+ background:rgba(5,11,8,.92);
+ backdrop-filter:blur(8px);
+ position:sticky;top:0;z-index:20;
+}
+.logo{font-size:26px;font-weight:900}
+.logo span{color:var(--green)}
+nav{display:flex;gap:26px}
+nav a{color:#bdcfc4;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--green)}
+.topbtn{
+ padding:10px 18px;border:1px solid var(--green);
+ border-radius:30px;color:var(--green);
+ text-decoration:none;font-size:13px;font-weight:bold;
+}
+.menu-btn{
+ display:none;background:none;border:1px solid var(--border);
+ color:white;font-size:20px;padding:6px 11px;border-radius:8px;cursor:pointer;
+}
+.mobile-nav{
+ display:none;flex-direction:column;gap:14px;
+ padding:18px 7%;background:#08120c;border-bottom:1px solid var(--border);
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:#d2e3d8;text-decoration:none;font-size:15px}
+
+.hero{
+ padding:52px 8% 45px;
+ display:grid;grid-template-columns:1.15fr .85fr;
+ align-items:center;gap:25px;
+}
+.status-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.smalltag{
+ color:var(--green);letter-spacing:2.5px;
+ font-size:12px;font-weight:bold;
+}
+.live-badge{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:5px 11px;border-radius:999px;
+ background:#0b1f15;border:1px solid #24573d;
+ color:#b8f3d6;font-size:12px;font-weight:bold;
+}
+.live-dot{
+ width:8px;height:8px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 10px var(--green);
+ animation:pulse 1.8s ease-in-out infinite;
+}
+.ist-clock{
+ display:inline-flex;align-items:center;
+ padding:5px 11px;border-radius:999px;
+ background:#08140e;border:1px solid var(--border);
+ color:#cfe4d7;font-size:12px;font-family:monospace;
+}
+@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
+h1{
+ font-size:clamp(42px,6vw,74px);
+ line-height:1.05;margin:18px 0;
+}
+h1 span{color:var(--green)}
+.desc{
+ color:var(--muted);line-height:1.75;
+ font-size:15px;max-width:520px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{
+ display:inline-block;padding:14px 22px;border-radius:10px;
+ font-weight:bold;text-decoration:none;font-size:14px;
+}
+.green{background:var(--green);color:#03150d}
+.outline{border:1px solid #355b46;color:white}
+.coinbox{
+ height:350px;display:flex;
+ align-items:center;justify-content:center;
+ position:relative;
+}
+.coin{
+ width:235px;height:235px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:98px;font-weight:bold;color:#07351f;
+ background:radial-gradient(circle at 35% 25%,#b7ffdb,#20d88b 45%,#07522e 80%);
+ box-shadow:0 0 35px #00e69a55,0 0 100px #00e69a25,inset -15px -20px 35px #003c24;
+ animation:float 4s ease-in-out infinite;
+}
+.ring{
+ position:absolute;width:305px;height:305px;
+ border:1px solid #00e69a45;border-radius:50%;
+ animation:rotate 15s linear infinite;
+}
+.ring:after{
+ content:"";position:absolute;width:12px;height:12px;
+ background:var(--green);border-radius:50%;
+ top:36px;left:42px;box-shadow:0 0 20px var(--green);
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(130px,1fr));gap:12px;margin-top:32px;max-width:540px}
+.stat{
+ background:linear-gradient(145deg,#102219,#08120c);
+ border:1px solid var(--border);
+ border-radius:12px;padding:13px 15px;
+}
+.stat.featured{border-color:#00e69a88;box-shadow:0 0 18px #00e69a18}
+.stat strong{display:block;color:var(--green);font-size:17px}
+.stat small{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+
+.ticker-wrap{
+ width:100%;overflow:hidden;
+ background:#08140e;border-top:1px solid #183326;border-bottom:1px solid #183326;
+ padding:11px 0;white-space:nowrap;
+}
+.ticker{
+ display:inline-block;padding-left:100%;
+ animation:ticker 28s linear infinite;
+ font-size:13px;color:#cfe4d7;letter-spacing:.3px;
+}
+.ticker span{margin-right:34px}
+.ticker b{color:var(--green)}
+@keyframes ticker{
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-100%)}
+}
+
+section{padding:60px 8%}
+.heading{text-align:center;font-size:32px;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);line-height:1.6;font-size:14px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;margin-top:32px;
+}
+.card{
+ background:linear-gradient(145deg,#102219,#08120c);
+ border:1px solid var(--border);
+ padding:24px;border-radius:16px;transition:.25s;
+}
+.card:hover{border-color:var(--green);transform:translateY(-4px)}
+.card.clickable{cursor:pointer}
+.card.recommended{
+ border-color:#00e69a88;
+ box-shadow:0 0 24px #00e69a18;
+}
+.card .num{
+ display:inline-block;color:var(--green);
+ font-size:12px;font-weight:bold;letter-spacing:1.5px;margin-bottom:10px;
+}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);line-height:1.65;font-size:13.5px}
+.best-badge{
+ display:inline-block;margin-left:8px;
+ padding:3px 8px;border-radius:999px;
+ background:var(--green);color:#03150d;
+ font-size:10.5px;font-weight:900;letter-spacing:.4px;
+ vertical-align:middle;
+}
+.rules-box{
+ max-width:920px;margin:28px auto 0;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.rule-item{
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:12px;padding:16px;font-size:13.5px;color:#d6e5db;line-height:1.6;
+}
+.rule-item b{color:var(--green);display:block;margin-bottom:4px}
+
+.wallet-box{
+ max-width:920px;margin:22px auto 0;
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:16px;padding:18px 20px;
+}
+.wallet-box h3{font-size:16px;color:var(--green);margin-bottom:12px}
+.wallet-row{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:11px 0;border-bottom:1px solid #183326;font-size:13px;
+}
+.wallet-row:last-child{border-bottom:0}
+.wallet-net{color:#e7f3ec;font-weight:bold;min-width:120px}
+.wallet-addr{color:var(--muted);font-family:monospace;word-break:break-all;flex:1}
+.wallet-actions{display:flex;gap:6px;flex-shrink:0}
+.wallet-note{
+ margin-top:12px;padding-top:10px;border-top:1px dashed #2e5c43;
+ font-size:12.5px;color:#cfe4d7;line-height:1.5;
+}
+
+.methods-strip{
+ max-width:920px;margin:24px auto 0;
+ display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+}
+.method-badge{
+ padding:9px 16px;border-radius:999px;
+ background:#0b1711;border:1px solid var(--border);
+ color:#dcebe1;font-size:13px;font-weight:bold;
+}
+.method-badge span{color:var(--green);margin-right:6px}
+
+.formbox{
+ max-width:620px;margin:30px auto 0;
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:18px;padding:26px;
+}
+.ref-bar{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:10px 14px;border-radius:10px;
+ background:#07140d;border:1px solid #234733;
+ font-size:12.5px;color:#b9d0c2;margin-bottom:6px;
+}
+.ref-bar strong{color:var(--green);font-family:monospace;font-size:13.5px}
+.draft-note{
+ display:none;font-size:11.5px;color:var(--green);margin-top:6px;text-align:right;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;color:#c6d9cc;margin:15px 0 7px;font-size:13.5px}
+input,select{
+ width:100%;padding:14px;
+ background:#07110b;border:1px solid #294b36;
+ color:white;border-radius:9px;font-size:14.5px;outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+.chip-row{
+ display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;
+}
+.amt-chip{
+ padding:6px 12px;border-radius:8px;
+ border:1px solid #2e5440;background:#08160f;
+ color:#cfe4d7;font-size:12px;font-weight:bold;cursor:pointer;transition:.15s;
+}
+.amt-chip:hover,.amt-chip.active{
+ border-color:var(--green);color:#03150d;background:var(--green);
+}
+.input-qr-wrap{position:relative}
+.input-qr-wrap input{padding-right:76px}
+.qr-corner-btn{
+ position:absolute;right:8px;top:50%;transform:translateY(-50%);
+ padding:7px 12px;border-radius:7px;
+ border:1px solid #355b46;background:#0f2117;
+ color:var(--green);font-size:12px;font-weight:bold;cursor:pointer;
+}
+.qr-corner-btn:hover{border-color:var(--green);background:#153021}
+.qr-corner-btn.has-qr{background:var(--green);color:#03150d;border-color:var(--green)}
+.qr-wrap{
+ margin-top:10px;padding:10px 12px;
+ border-radius:10px;background:#07140d;
+ border:1px dashed #2e5c43;
+ display:none;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.qr-wrap.show{display:flex}
+.qr-preview{
+ width:58px;height:58px;object-fit:cover;
+ border-radius:7px;border:1px solid var(--border);background:#000;
+}
+.qr-info{flex:1;min-width:140px;font-size:12px;color:#cfe4d7;line-height:1.45}
+.qr-info strong{display:block;color:var(--green);word-break:break-word}
+.qr-remove{
+ padding:6px 10px;border:1px solid #6b3b3b;border-radius:7px;
+ background:transparent;color:#ffb4b4;font-size:12px;cursor:pointer;
+}
+.estimate-box{
+ margin-top:16px;padding:14px 16px;
+ border-radius:10px;background:#07140d;
+ border:1px dashed #2e5c43;color:#cfe4d7;font-size:13.5px;line-height:1.6;
+}
+.estimate-box strong{color:var(--green);font-size:16px}
+.formbtn{
+ width:100%;padding:15px;margin-top:20px;
+ border:0;border-radius:10px;background:var(--green);
+ color:#03150d;font-size:15px;font-weight:bold;cursor:pointer;
+}
+.secondary-row{
+ display:grid;grid-template-columns:1.4fr .6fr;gap:10px;margin-top:10px;
+}
+.copybtn,.resetbtn{
+ width:100%;padding:13px;
+ border:1px solid #355b46;border-radius:10px;
+ background:transparent;color:#d6e5db;
+ font-size:14px;font-weight:bold;cursor:pointer;transition:.2s;
+}
+.copybtn:hover{border-color:var(--green);color:var(--green)}
+.resetbtn:hover{border-color:#89a596;color:white}
+.copymsg{
+ display:none;text-align:center;color:var(--green);
+ font-size:13px;margin-top:10px;
+}
+
+.activity-box{
+ max-width:920px;margin:26px auto 0;
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:16px;overflow:hidden;
+}
+.activity-row{
+ display:grid;grid-template-columns:1fr 1.15fr 1.1fr;
+ gap:10px;padding:14px 18px;
+ border-bottom:1px solid #183326;font-size:13.5px;color:#d6e5db;
+ align-items:center;
+}
+.activity-row:last-child{border-bottom:0}
+.activity-head{
+ background:#07140d;color:var(--green);font-weight:bold;font-size:12.5px;letter-spacing:.5px;
+}
+
+.faq{max-width:760px;margin:28px auto 0;display:flex;flex-direction:column;gap:12px}
+details{
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:12px;padding:15px 18px;
+}
+summary{cursor:pointer;font-weight:bold;font-size:14.5px;color:#e7f3ec}
+details p{margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.65}
+
+.checklist{
+ max-width:920px;margin:0 auto 16px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.check-item{
+ background:#0b1711;border:1px solid var(--border);
+ border-radius:12px;padding:14px 16px;font-size:13px;color:#d6e5db;
+}
+.check-item span{color:var(--green);font-weight:bold;margin-right:6px}
+
+.notice{
+ max-width:920px;margin:auto;
+ padding:20px;border:1px solid #574b28;
+ border-radius:14px;background:#19170e;
+ color:#e5d6a7;line-height:1.75;font-size:13px;
+}
+footer{
+ padding:35px 8% 95px;
+ border-top:1px solid #183326;
+ color:var(--muted);line-height:2.1;font-size:13px;
+}
+footer a{color:#bdcfc4;text-decoration:none}
+footer a:hover{color:var(--green)}
+.mini-copy{
+ margin-left:6px;padding:3px 9px;border-radius:6px;
+ border:1px solid #2e5440;background:#0b1711;color:#cfe4d7;
+ font-size:11.5px;cursor:pointer;
+}
+.mini-copy:hover{border-color:var(--green);color:var(--green)}
+.terms-link{
+ background:none;border:0;color:var(--green);
+ font-size:13px;font-weight:bold;cursor:pointer;text-decoration:underline;padding:0;
+}
+
+.modal-backdrop{
+ display:none;position:fixed;inset:0;
+ background:rgba(0,0,0,.75);z-index:50;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+ width:100%;max-width:560px;
+ background:#0b1711;border:1px solid #2b573f;
+ border-radius:16px;padding:24px;color:#dcebe1;
+}
+.modal h3{color:var(--green);font-size:20px;margin-bottom:12px}
+.modal p{font-size:13.5px;line-height:1.7;color:var(--muted);margin-bottom:10px}
+.qr-modal-box{
+ text-align:center;max-width:360px;
+}
+.qr-modal-img{
+ width:220px;height:220px;margin:10px auto 14px;
+ border-radius:12px;background:white;padding:10px;
+ object-fit:contain;display:block;border:1px solid var(--border);
+}
+.qr-modal-addr{
+ font-family:monospace;font-size:12px;color:#cfe4d7;
+ word-break:break-all;background:#07140d;border:1px solid #234733;
+ padding:10px;border-radius:8px;margin-bottom:12px;
+}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal-close{
+ margin-top:6px;padding:10px 18px;border:0;border-radius:8px;
+ background:var(--green);color:#03150d;font-weight:bold;cursor:pointer;
+}
+.modal-sec{
+ margin-top:6px;padding:10px 18px;border:1px solid #355b46;border-radius:8px;
+ background:transparent;color:#d6e5db;font-weight:bold;cursor:pointer;
+}
+
+.top-btn{
+ position:fixed;right:20px;bottom:78px;
+ width:42px;height:42px;border-radius:50%;
+ border:1px solid #355b46;background:#0b1711;color:var(--green);
+ font-size:18px;font-weight:bold;cursor:pointer;
+ display:none;align-items:center;justify-content:center;
+ box-shadow:0 5px 20px #000;z-index:30;
+}
+.top-btn.show{display:flex}
+.top-btn:hover{border-color:var(--green);background:#12261c}
+.wa{
+ position:fixed;right:20px;bottom:20px;
+ background:#20c96e;color:#042012;
+ padding:14px 20px;border-radius:50px;
+ text-decoration:none;font-weight:bold;font-size:14px;
+ box-shadow:0 5px 25px #000;z-index:30;
+}
+@media(max-width:780px){
+ header{padding:0 5%}
+ nav,.topbtn{display:none}
+ .menu-btn{display:block}
+ .hero{grid-template-columns:1fr;padding:38px 6%}
+ .coinbox{height:270px}
+ .coin{width:185px;height:185px;font-size:76px}
+ .ring{width:245px;height:245px}
+ .stats{grid-template-columns:1fr}
+ .cards,.rules-box,.grid-2,.checklist,.secondary-row{grid-template-columns:1fr}
+ .wallet-row,.activity-row{flex-direction:column;align-items:flex-start;grid-template-columns:1fr;gap:6px}
+ section{padding:48px 6%}
+ .heading{font-size:26px}
+ .formbox{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Tether<span>X.</span></div>
+ <nav>
+  <a href="#process">Process</a>
+  <a href="#networks">Networks</a>
+  <a href="#enquiry">Enquiry</a>
+  <a href="#faq">FAQ</a>
+ </nav>
+ <a class="topbtn" href="#enquiry">Get Quote ↗</a>
+ <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+ <a href="#process">Process</a>
+ <a href="#networks">Networks</a>
+ <a href="#enquiry">Enquiry</a>
+ <a href="#faq">FAQ</a>
+</div>
+
+<main>
+<div class="hero" id="home">
+ <div>
+  <div class="status-row">
+   <div class="smalltag">◆ DIGITAL ASSET ENQUIRIES</div>
+   <span class="live-badge"><span class="live-dot"></span>24/7 Desk Active</span>
+   <span class="ist-clock" id="istClock">IST --:--:--</span>
+  </div>
+  <h1>Sell USDT.<br><span>Connect With Us.</span></h1>
+  <p class="desc">
+   Transparent USDT selling enquiries. Discuss your amount,
+   supported blockchain network, and written buying terms directly on WhatsApp.
+  </p>
+  <div class="actions">
+   <a class="btn green" href="#enquiry">Get a Quote ↗</a>
+   <a class="btn outline" href="#process">How It Works</a>
+  </div>
+  <div class="stats">
+   <div class="stat featured"><strong>BEP-20</strong><small>Fast &amp; Best (BNB)</small></div>
+   <div class="stat"><strong>TRC-20</strong><small>TRON Network</small></div>
+   <div class="stat"><strong>ERC-20</strong><small>Ethereum</small></div>
+  </div>
+ </div>
+ <div class="coinbox">
+  <div class="ring"></div>
+  <div class="coin">₮</div>
+ </div>
+</div>
+
+<div class="ticker-wrap" aria-label="Desk updates">
+ <div class="ticker">
+  <span><b>INDICATIVE BAND:</b> ₹94 – ₹96 / USDT</span>
+  <span><b>FASTEST &amp; BEST:</b> BEP-20 (BNB Smart Chain)</span>
+  <span><b>NETWORKS:</b> BEP-20 • TRC-20 • ERC-20</span>
+  <span><b>DESK HOURS:</b> 24/7 WhatsApp Support (IST)</span>
+  <span><b>SETTLEMENT:</b> IMPS • NEFT • RTGS • UPI • Bank Transfer</span>
+  <span><b>NOTE:</b> Final rate confirmed in writing on WhatsApp</span>
+ </div>
+</div>
+
+<section id="process">
+ <h2 class="heading">How It Works</h2>
+ <p class="sub">3 simple steps—no hidden process.</p>
+ <div class="cards">
+  <div class="card">
+   <div class="num">STEP 01</div>
+   <h3>Send Enquiry</h3>
+   <p>Share your USDT amount and network through the form below to start a chat.</p>
+  </div>
+  <div class="card">
+   <div class="num">STEP 02</div>
+   <h3>Written Confirmation</h3>
+   <p>Rate, fees, wallet address, and payout method are confirmed in writing first.</p>
+  </div>
+  <div class="card">
+   <div class="num">STEP 03</div>
+   <h3>Settlement</h3>
+   <p>After on-chain confirmation and checks, settlement is processed as agreed.</p>
+  </div>
+ </div>
+</section>
+
+<section id="networks">
+ <h2 class="heading">Supported Networks &amp; Rules</h2>
+ <p class="sub">Click any network card to auto-select it in the quote form.</p>
+ <div class="cards">
+  <div class="card clickable recommended" data-network="BEP-20 (BNB Smart Chain)">
+   <div class="num">BNB SMART CHAIN • FAST &amp; LOW FEE</div>
+   <h3>BEP-20 <span class="best-badge">FAST &amp; BEST</span></h3>
+   <p>Recommended for most enquiries — quick confirmations and low gas fees in BNB.</p>
+  </div>
+  <div class="card clickable" data-network="TRC-20 (TRON)">
+   <div class="num">TRON BLOCKCHAIN</div>
+   <h3>TRC-20</h3>
+   <p>USDT on TRON. Confirm the exact receiving address before sending.</p>
+  </div>
+  <div class="card clickable" data-network="ERC-20 (Ethereum)">
+   <div class="num">ETHEREUM BLOCKCHAIN</div>
+   <h3>ERC-20</h3>
+   <p>USDT on Ethereum. Check live ETH gas fees before initiating transfer.</p>
+  </div>
+ </div>
+
+ <div class="rules-box">
+  <div class="rule-item"><b>Enquiry Range</b>Confirm minimum &amp; maximum limits directly on WhatsApp (edit as per your desk policy).</div>
+  <div class="rule-item"><b>Gas / Network Fees</b>All USDT transfer, network, and conversion charges must be paid by the user.</div>
+  <div class="rule-item"><b>Rate Lock Policy</b>Indicative buying band is ₹94 – ₹96 / USDT; final rate is valid only for the agreed chat window.</div>
+  <div class="rule-item"><b>Support Hours (IST)</b>24 Hours / 7 Days available. Message anytime on WhatsApp.</div>
+ </div>
+
+ <div class="wallet-box" id="wallets">
+  <h3>Receiving Wallet Addresses</h3>
+  <div class="wallet-row">
+   <span class="wallet-net">BEP-20 (BNB)</span>
+   <span class="wallet-addr" id="addrBep">Not set yet</span>
+   <div class="wallet-actions">
+    <button class="mini-copy" type="button" id="qrBepBtn">QR</button>
+    <button class="mini-copy" type="button" id="copyBepBtn">Copy</button>
+   </div>
+  </div>
+  <div class="wallet-row">
+   <span class="wallet-net">TRC-20 (TRON)</span>
+   <span class="wallet-addr" id="addrTrc">Not set yet</span>
+   <div class="wallet-actions">
+    <button class="mini-copy" type="button" id="qrTrcBtn">QR</button>
+    <button class="mini-copy" type="button" id="copyTrcBtn">Copy</button>
+   </div>
+  </div>
+  <div class="wallet-row">
+   <span class="wallet-net">ERC-20 (ETH)</span>
+   <span class="wallet-addr" id="addrErc">Not set yet</span>
+   <div class="wallet-actions">
+    <button class="mini-copy" type="button" id="qrErcBtn">QR</button>
+    <button class="mini-copy" type="button" id="copyErcBtn">Copy</button>
+   </div>
+  </div>
+  <div class="wallet-note">Send only USDT on the matching network. Any USDT transfer/network or conversion charges must be paid by the user. Attach your UPI / Bank QR separately in WhatsApp for INR payout.</div>
+ </div>
+
+ <div class="methods-strip" aria-label="Preferred settlement options">
+  <div class="method-badge"><span>✓</span>IMPS</div>
+  <div class="method-badge"><span>✓</span>NEFT</div>
+  <div class="method-badge"><span>✓</span>RTGS</div>
+  <div class="method-badge"><span>✓</span>UPI</div>
+  <div class="method-badge"><span>✓</span>Bank Transfer</div>
+ </div>
+</section>
+
+<section id="enquiry">
+ <h2 class="heading">Request a Quote</h2>
+ <p class="sub">Fill details below to open a pre-filled WhatsApp message or copy the summary.</p>
+ <div class="formbox">
+  <div class="ref-bar">
+   <span>Enquiry Ref ID: <strong id="refId">#TX-0000</strong></span>
+   <button class="mini-copy" type="button" id="newRefBtn">New ID</button>
+  </div>
+  <div class="draft-note" id="draftNote">Draft auto-saved on this device</div>
+  <form id="quoteForm">
+   <div class="grid-2">
+    <div>
+     <label for="amount">USDT Amount</label>
+     <input id="amount" type="number" min="1" step="any" placeholder="e.g. 500" required>
+     <div class="chip-row" aria-label="Quick amount buttons">
+      <button class="amt-chip" type="button" data-amt="100">100</button>
+      <button class="amt-chip" type="button" data-amt="500">500</button>
+      <button class="amt-chip" type="button" data-amt="1000">1,000</button>
+      <button class="amt-chip" type="button" data-amt="5000">5,000</button>
+     </div>
+    </div>
+    <div>
+     <label for="rate">Buying Rate Band (₹94 – ₹96 / USDT)</label>
+     <select id="rate">
+      <option value="94">₹94 / USDT</option>
+      <option value="95" selected>₹95 / USDT</option>
+      <option value="96">₹96 / USDT</option>
+     </select>
+    </div>
+   </div>
+
+   <label for="network">Select Network</label>
+   <select id="network" required>
+    <option value="">Choose network</option>
+    <option value="BEP-20 (BNB Smart Chain)">BEP-20 (BNB Smart Chain) — Fastest &amp; Best</option>
+    <option value="TRC-20 (TRON)">TRC-20 (TRON)</option>
+    <option value="ERC-20 (Ethereum)">ERC-20 (Ethereum)</option>
+   </select>
+
+   <label for="payout">Preferred Settlement Note (Optional)</label>
+   <div class="input-qr-wrap">
+    <input id="payout" type="text" placeholder="e.g. UPI ID / Bank Account No. + IFSC · QR upload available">
+    <button class="qr-corner-btn" type="button" id="qrCornerBtn" title="Upload payment QR">QR</button>
+    <input id="qrFile" type="file" accept="image/*" hidden>
+   </div>
+   <div class="qr-wrap" id="qrWrap">
+    <img class="qr-preview" id="qrPreview" alt="Uploaded QR preview">
+    <div class="qr-info">
+     QR selected (attach manually in WhatsApp chat):
+     <strong id="qrName">—</strong>
+    </div>
+    <button class="qr-remove" type="button" id="qrRemove">Remove</button>
+   </div>
+
+   <div class="estimate-box" id="estimateBox">
+    Approx. INR Estimate: <strong id="inrEstimate">—</strong><br>
+    Indicative band: ₹94 – ₹96 / USDT (not a live market feed). USDT transfer, network, and conversion charges are borne by the user; confirm the final rate in chat.
+   </div>
+
+   <button class="formbtn" type="submit">Send Enquiry on WhatsApp ↗</button>
+   <div class="secondary-row">
+    <button class="copybtn" type="button" id="copyBtn">Copy Enquiry Summary</button>
+    <button class="resetbtn" type="button" id="resetBtn">Reset Form</button>
+   </div>
+   <div class="copymsg" id="copyMsg">Enquiry summary copied!</div>
+  </form>
+ </div>
+</section>
+
+<section id="examples">
+ <h2 class="heading">Typical Enquiry Formats</h2>
+ <p class="sub">Examples of the type of USDT selling enquiries handled through WhatsApp (illustrative only).</p>
+ <div class="activity-box">
+  <div class="activity-row activity-head">
+   <span>ENQUIRY TYPE</span>
+   <span>NETWORK</span>
+   <span>PREFERRED SETTLEMENT</span>
+  </div>
+  <div class="activity-row">
+   <span>Fast / Priority (e.g. 100 – 1,000 USDT)</span>
+   <span><strong>BEP-20</strong> <span class="best-badge">FAST &amp; BEST</span></span>
+   <span>UPI / IMPS</span>
+  </div>
+  <div class="activity-row">
+   <span>Standard (e.g. 500 – 2,500 USDT)</span>
+   <span>TRC-20</span>
+   <span>IMPS / Bank Transfer</span>
+  </div>
+  <div class="activity-row">
+   <span>Bulk (e.g. 2,500+ USDT)</span>
+   <span>ERC-20</span>
+   <span>NEFT / RTGS (confirm in chat)</span>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <h2 class="heading">Quick FAQ</h2>
+ <p class="sub">Common questions before starting an enquiry.</p>
+ <div class="faq">
+  <details>
+   <summary>What if I send USDT on the wrong network?</summary>
+   <p>Blockchain transfers are usually irreversible. Always double-check both the network (BEP-20, TRC-20, ERC-20) and wallet address before transferring.</p>
+  </details>
+  <details>
+   <summary>When is the buying rate locked?</summary>
+   <p>No live rate is shown on this page. The indicative band is ₹94 – ₹96 / USDT, and the quote becomes valid only after both parties confirm it in writing on WhatsApp.</p>
+  </details>
+  <details>
+   <summary>How do I verify the counterparty safely?</summary>
+   <p>Only communicate through the official WhatsApp number listed in the footer. Confirm all terms in writing and verify applicable Indian VDA/tax rules before trading.</p>
+  </details>
+ </div>
+</section>
+
+<section>
+ <div class="checklist">
+  <div class="check-item"><span>✓</span>Match BEP-20 / TRC-20 / ERC-20 network</div>
+  <div class="check-item"><span>✓</span>Verify wallet address character-by-character</div>
+  <div class="check-item"><span>✓</span>Get quote &amp; payout terms in writing first</div>
+ </div>
+ <div class="notice">
+  <b>Important Information</b><br>
+  TetherX is an independent enquiry page and is not affiliated with Tether Limited.
+  No live market rate, guaranteed payout, licence, registration, or escrow service is claimed here.
+  Any USDT transfer, network, or conversion charges are borne by the user. Verify the counterparty, wallet address, network, and applicable Indian legal/tax requirements before any transfer.
+ </div>
+</section>
+</main>
+
+<footer>
+ <b style="color:#00e69a;font-size:20px">TetherX.</b><br>
+ Independent USDT buying enquiries<br>
+ WhatsApp: +91 8979799374 <button class="mini-copy" type="button" data-copy="+918979799374">Copy</button> | Hours: 24/7 (All Days)<br>
+ Email: <a href="mailto:mk6257848@gmail.com">mk6257848@gmail.com</a> <button class="mini-copy" type="button" data-copy="mk6257848@gmail.com">Copy</button><br>
+ <button class="terms-link" type="button" id="openTerms">Terms &amp; Privacy Note</button> · © 2026 TetherX. All rights reserved.
+</footer>
+
+<div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+ <div class="modal qr-modal-box">
+  <h3 id="qrModalTitle">USDT Deposit QR</h3>
+  <img class="qr-modal-img" id="qrModalImg" alt="Wallet QR Code">
+  <div class="qr-modal-addr" id="qrModalAddr">—</div>
+  <p style="font-size:12px;margin-bottom:10px">Verify the exact network and address before sending.</p>
+  <div class="modal-actions">
+   <button class="modal-sec" type="button" id="qrModalCopy">Copy Address</button>
+   <button class="modal-close" type="button" id="closeQrModal">Close</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+ <div class="modal">
+  <h3 id="termsTitle">Terms &amp; Privacy Note</h3>
+  <p><strong>Enquiry-Only Desk:</strong> This page only prepares a WhatsApp enquiry message or summary. It does not execute automated trades or hold escrow funds.</p>
+  <p><strong>No Automatic Data Storage:</strong> Form inputs stay in your browser (auto-saved locally in draft storage until reset) and uploaded QR previews are not sent to a backend database by this HTML file.</p>
+  <p><strong>Disputes &amp; Reversals:</strong> Blockchain transfers are generally irreversible. Any USDT transfer/network or conversion charges are borne by the user, and any rate or dispute terms apply only as explicitly agreed in writing between both parties.</p>
+  <button class="modal-close" type="button" id="closeTerms">Close</button>
+ </div>
+</div>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<a class="wa"
+ href="https://wa.me/918979799374?text=Hello%20TetherX%2C%20I%20want%20to%20sell%20USDT."
+ target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">☎ WhatsApp</a>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+menuBtn.addEventListener("click", () => mobileNav.classList.toggle("open"));
+mobileNav.querySelectorAll("a").forEach(a =>
+  a.addEventListener("click", () => mobileNav.classList.remove("open"))
+);
+
+const istClock = document.getElementById("istClock");
+function updateIstClock() {
+  const now = new Date().toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  });
+  istClock.textContent = "IST " + now;
+}
+updateIstClock();
+setInterval(updateIstClock, 1000);
+
+const WALLET_ADDRESSES = {
+  "BEP-20 (BNB Smart Chain)": "0xcdda2359813c341f008eea8f524d53f3dce8c152",
+  "TRC-20 (TRON)": "TM14khkpVyvVJBQnsHwLk5p2A7NJXWYoEh",
+  "ERC-20 (Ethereum)": "0xcdda2359813c341f008eea8f524d53f3dce8c152"
+};
+const WALLET_QR_IMAGES = {
+  "BEP-20 (BNB Smart Chain)": "bep20-qr.png",
+  "TRC-20 (TRON)": "trc20-qr.png",
+  "ERC-20 (Ethereum)": "erc20-qr.png"
+};
+const addrBepEl = document.getElementById("addrBep");
+const addrTrcEl = document.getElementById("addrTrc");
+const addrErcEl = document.getElementById("addrErc");
+addrBepEl.textContent = WALLET_ADDRESSES["BEP-20 (BNB Smart Chain)"] || "Not set yet";
+addrTrcEl.textContent = WALLET_ADDRESSES["TRC-20 (TRON)"] || "Not set yet";
+addrErcEl.textContent = WALLET_ADDRESSES["ERC-20 (Ethereum)"] || "Not set yet";
+
+const DRAFT_KEY = "tetherx_enquiry_draft_v1";
+const amountInput = document.getElementById("amount");
+const rateInput = document.getElementById("rate");
+const networkSelect = document.getElementById("network");
+const payoutInput = document.getElementById("payout");
+const draftNote = document.getElementById("draftNote");
+const inrEstimate = document.getElementById("inrEstimate");
+const amtChips = document.querySelectorAll(".amt-chip");
+
+function saveDraft() {
+  try {
+    const data = {
+      amount: amountInput.value,
+      rate: rateInput.value,
+      network: networkSelect.value,
+      payout: payoutInput.value
+    };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    if (data.amount || data.network || data.payout) {
+      draftNote.style.display = "block";
+    }
+  } catch (e) {}
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.amount) amountInput.value = data.amount;
+    if (data.rate) rateInput.value = data.rate;
+    if (data.network) networkSelect.value = data.network;
+    if (data.payout) payoutInput.value = data.payout;
+    if (data.amount || data.network || data.payout) {
+      draftNote.style.display = "block";
+    }
+  } catch (e) {}
+}
+
+document.querySelectorAll(".card.clickable").forEach(card => {
+  card.addEventListener("click", () => {
+    const net = card.getAttribute("data-network");
+    networkSelect.value = net;
+    saveDraft();
+    document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+const refIdEl = document.getElementById("refId");
+function generateRefId() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  refIdEl.textContent = "#TX-" + num;
+}
+generateRefId();
+document.getElementById("newRefBtn").addEventListener("click", generateRefId);
+
+function updateChipActive() {
+  const val = amountInput.value.trim();
+  amtChips.forEach(chip => {
+    chip.classList.toggle("active", chip.getAttribute("data-amt") === val);
+  });
+}
+
+function updateEstimate() {
+  const amt = parseFloat(amountInput.value);
+  const rate = parseFloat(rateInput.value);
+  if (amt > 0 && rate > 0) {
+    const total = (amt * rate).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    inrEstimate.textContent = "₹" + total;
+  } else {
+    inrEstimate.textContent = "—";
+  }
+  updateChipActive();
+}
+
+loadDraft();
+updateEstimate();
+
+amountInput.addEventListener("input", () => { updateEstimate(); saveDraft(); });
+rateInput.addEventListener("change", () => { updateEstimate(); saveDraft(); });
+networkSelect.addEventListener("change", saveDraft);
+payoutInput.addEventListener("input", saveDraft);
+
+amtChips.forEach(chip => {
+  chip.addEventListener("click", () => {
+    amountInput.value = chip.getAttribute("data-amt");
+    updateEstimate();
+    saveDraft();
+  });
+});
+
+const qrCornerBtn = document.getElementById("qrCornerBtn");
+const qrFileInput = document.getElementById("qrFile");
+const qrWrap = document.getElementById("qrWrap");
+const qrPreview = document.getElementById("qrPreview");
+const qrName = document.getElementById("qrName");
+const qrRemove = document.getElementById("qrRemove");
+let uploadedQrFileName = "";
+let qrObjectUrl = "";
+
+qrCornerBtn.addEventListener("click", () => qrFileInput.click());
+
+qrFileInput.addEventListener("change", function(){
+  const file = this.files && this.files[0];
+  if (!file) return;
+  if (qrObjectUrl) URL.revokeObjectURL(qrObjectUrl);
+  qrObjectUrl = URL.createObjectURL(file);
+  uploadedQrFileName = file.name;
+  qrPreview.src = qrObjectUrl;
+  qrName.textContent = file.name;
+  qrWrap.classList.add("show");
+  qrCornerBtn.textContent = "QR ✓";
+  qrCornerBtn.classList.add("has-qr");
+});
+
+function clearQr() {
+  if (qrObjectUrl) {
+    URL.revokeObjectURL(qrObjectUrl);
+    qrObjectUrl = "";
+  }
+  uploadedQrFileName = "";
+  qrFileInput.value = "";
+  qrPreview.removeAttribute("src");
+  qrName.textContent = "—";
+  qrWrap.classList.remove("show");
+  qrCornerBtn.textContent = "QR";
+  qrCornerBtn.classList.remove("has-qr");
+}
+qrRemove.addEventListener("click", clearQr);
+
+function copyTextHelper(text, onDone) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onDone);
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    onDone();
+  }
+}
+
+function bindWalletCopy(btnId, key) {
+  const btn = document.getElementById(btnId);
+  btn.addEventListener("click", function(){
+    const addr = WALLET_ADDRESSES[key];
+    if (!addr) return;
+    const prev = this.textContent;
+    copyTextHelper(addr, () => {
+      this.textContent = "Copied";
+      setTimeout(() => this.textContent = prev, 1600);
+    });
+  });
+}
+bindWalletCopy("copyBepBtn", "BEP-20 (BNB Smart Chain)");
+bindWalletCopy("copyTrcBtn", "TRC-20 (TRON)");
+bindWalletCopy("copyErcBtn", "ERC-20 (Ethereum)");
+
+const qrModal = document.getElementById("qrModal");
+const qrModalTitle = document.getElementById("qrModalTitle");
+const qrModalImg = document.getElementById("qrModalImg");
+const qrModalAddr = document.getElementById("qrModalAddr");
+const qrModalCopy = document.getElementById("qrModalCopy");
+let currentModalAddr = "";
+
+function openWalletQr(label, key) {
+  const addr = WALLET_ADDRESSES[key];
+  if (!addr) return;
+  currentModalAddr = addr;
+  qrModalTitle.textContent = label + " — USDT QR";
+  qrModalAddr.textContent = addr;
+  const localQr = WALLET_QR_IMAGES[key];
+  qrModalImg.onerror = function() {
+    this.onerror = null;
+    this.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(addr);
+  };
+  qrModalImg.src = localQr || ("https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(addr));
+  qrModal.classList.add("open");
+}
+
+document.getElementById("qrBepBtn").addEventListener("click", () => openWalletQr("BEP-20 (BNB)", "BEP-20 (BNB Smart Chain)"));
+document.getElementById("qrTrcBtn").addEventListener("click", () => openWalletQr("TRC-20 (TRON)", "TRC-20 (TRON)"));
+document.getElementById("qrErcBtn").addEventListener("click", () => openWalletQr("ERC-20 (ETH)", "ERC-20 (Ethereum)"));
+
+qrModalCopy.addEventListener("click", function(){
+  if (!currentModalAddr) return;
+  const prev = this.textContent;
+  copyTextHelper(currentModalAddr, () => {
+    this.textContent = "Copied!";
+    setTimeout(() => this.textContent = prev, 1600);
+  });
+});
+
+document.getElementById("closeQrModal").addEventListener("click", () => qrModal.classList.remove("open"));
+qrModal.addEventListener("click", (e) => {
+  if (e.target === qrModal) qrModal.classList.remove("open");
+});
+
+function buildEnquiryText() {
+  const refCode = refIdEl.textContent;
+  const amount = amountInput.value.trim();
+  const rate = rateInput.value.trim();
+  const network = networkSelect.value;
+  const payout = payoutInput.value.trim() || "To be discussed";
+  const walletAddr = WALLET_ADDRESSES[network] || "";
+  const amtNum = parseFloat(amount);
+  const rateNum = parseFloat(rate);
+  const estLine = (amtNum > 0 && rateNum > 0)
+    ? "Approx. INR (at ₹" + rateNum + " / USDT): ₹" + (amtNum * rateNum).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "\n"
+    : "";
+  const walletLine = walletAddr ? "USDT Deposit Address: " + walletAddr + "\n" : "";
+  const qrLine = uploadedQrFileName
+    ? "Payment QR (for your INR payout): Selected (" + uploadedQrFileName + " - will attach in chat)\n"
+    : "";
+
+  return (
+    "Hello TetherX, I want to sell USDT.\n" +
+    "Ref ID: " + refCode + "\n" +
+    "Amount: " + amount + " USDT\n" +
+    "Network: " + network + "\n" +
+    walletLine +
+    estLine +
+    "Your INR Payout Note: " + payout + "\n" +
+    qrLine +
+    "Note: Any USDT transfer/network or conversion charges are borne by the user.\n" +
+    "Please confirm your ₹94–₹96 band quote and written terms."
+  );
+}
+
+document.getElementById("quoteForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const message = encodeURIComponent(buildEnquiryText());
+  window.open("https://wa.me/918979799374?text=" + message, "_blank", "noopener,noreferrer");
+});
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  const form = document.getElementById("quoteForm");
+  if (!form.reportValidity()) return;
+  const copyMsg = document.getElementById("copyMsg");
+  copyTextHelper(buildEnquiryText(), () => {
+    copyMsg.textContent = "Enquiry summary copied!";
+    copyMsg.style.display = "block";
+    setTimeout(() => copyMsg.style.display = "none", 2500);
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click", function(){
+  document.getElementById("quoteForm").reset();
+  rateInput.value = "95";
+  generateRefId();
+  clearQr();
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  draftNote.style.display = "none";
+  updateEstimate();
+  const copyMsg = document.getElementById("copyMsg");
+  copyMsg.textContent = "Form reset!";
+  copyMsg.style.display = "block";
+  setTimeout(() => copyMsg.style.display = "none", 2000);
+});
+
+document.querySelectorAll(".mini-copy").forEach(btn => {
+  if (["copyBepBtn","copyTrcBtn","copyErcBtn","qrBepBtn","qrTrcBtn","qrErcBtn","newRefBtn"].includes(btn.id)) return;
+  btn.addEventListener("click", function(){
+    const val = this.getAttribute("data-copy");
+    const prev = this.textContent;
+    copyTextHelper(val, () => {
+      this.textContent = "Copied";
+      setTimeout(() => this.textContent = prev, 1800);
+    });
+  });
+});
+
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", window.scrollY > 350);
+});
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+const termsModal = document.getElementById("termsModal");
+document.getElementById("openTerms").addEventListener("click", () => termsModal.classList.add("open"));
+document.getElementById("closeTerms").addEventListener("click", () => termsModal.classList.remove("open"));
+termsModal.addEventListener("click", (e) => {
+  if (e.target === termsModal) termsModal.classList.remove("open");
+});
+</script>
+
+</body>
+</html>
